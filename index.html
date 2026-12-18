@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>Investment Hub</title>
+<meta name="claude:search" content="Личный учебный портал по инвестициям для подростка: бесплатные YouTube-курсы, книги с отметкой «прочитано», статьи и виртуальный тренажёр на $1 000. Тёмная стеклянная тема, переключение RU/EN и светлой темы.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b14;--bg2:#0d1424;--glass:rgba(255,255,255,.055);--line:rgba(255,255,255,.12);--tx:#eaf0ff;--mut:#97a3c2;--ac:#5eead4;--ac2:#8b7cff;--ok:#5eead4;--bad:#ff8fa3;--sh:0 20px 60px rgba(0,0,0,.45);--r:22px;
+--hd:"Unbounded","Manrope",system-ui,sans-serif;--bd:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+[data-theme="light"]{--bg:#f3f6fc;--bg2:#e6ecf8;--glass:rgba(255,255,255,.7);--line:rgba(20,30,60,.14);--tx:#0e1730;--mut:#55627f;--ac:#0b8f84;--ac2:#5b48e0;--ok:#0b8f84;--bad:#c2334f;--sh:0 20px 50px rgba(30,50,100,.15);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px;height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);font:400 16px/1.65 var(--bd);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60vmax 60vmax at 85% -10%,color-mix(in srgb,var(--ac2) 28%,transparent),transparent 60%),radial-gradient(50vmax 50vmax at -10% 30%,color-mix(in srgb,var(--ac) 18%,transparent),transparent 60%),var(--bg)}
+a{color:inherit}
+h1,h2,h3{font-family:var(--hd);line-height:1.15;margin:0;font-weight:700;letter-spacing:-.01em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:84px 0 12px}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:var(--sh)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--tx);font:500 14px var(--bd);cursor:pointer;text-decoration:none;transition:transform .2s,border-color .2s,background .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--ac)}
+.btn.pri{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#06101a;border:0;font-weight:700}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+/* nav */
+header{position:sticky;top:0;z-index:50;padding-top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.logo{font:700 15px var(--hd);text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:12px;height:12px;border-radius:4px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:block;transform:rotate(45deg)}
+.links{display:flex;gap:4px}
+.links a{padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--mut);font-size:14px;transition:color .2s,background .2s}
+.links a:hover{color:var(--tx);background:var(--glass)}
+.ctl{display:flex;gap:8px}
+.ctl .btn{padding:8px 13px}
+@media(max-width:820px){.links{display:none}}
+/* hero */
+.hero{padding-top:72px}
+.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+h1{font-size:clamp(2.1rem,5.4vw,3.9rem)}
+h1 span{display:block;background:linear-gradient(100deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:56ch;color:var(--mut);font-size:1.08rem;margin:22px 0}
+.note{font-size:.88rem;color:var(--mut);border-left:3px solid var(--ac2);padding:4px 0 4px 14px;max-width:58ch}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.calc{padding:26px}
+.calc h3{font-size:1rem;margin-bottom:4px}
+.calc p{margin:0 0 16px;color:var(--mut);font-size:.86rem}
+.row{display:flex;justify-content:space-between;font-size:.88rem;color:var(--mut);margin-top:12px}
+.row b{color:var(--tx)}
+input[type=range]{width:100%;accent-color:var(--ac)}
+.bars{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--line);margin:18px 0 8px}
+.bars i{display:block;transition:width .4s}
+.bar-a{background:var(--ac2)}.bar-b{background:var(--ac)}
+.big{font:700 2rem var(--hd);color:var(--ac)}
+.legend{display:flex;gap:16px;font-size:.78rem;color:var(--mut)}
+.legend s{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;text-decoration:none}
+/* section heads */
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.sh h2{font-size:clamp(1.5rem,3.2vw,2.2rem)}
+.sh p{margin:8px 0 0;color:var(--mut);max-width:60ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{padding:22px;display:flex;flex-direction:column;gap:10px;text-decoration:none;transition:transform .25s,border-color .25s}
+a.card:hover{transform:translateY(-4px);border-color:var(--ac)}
+.card h3{font-size:.98rem;line-height:1.35;font-family:var(--bd);font-weight:700}
+.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.82rem;color:var(--mut)}
+.tag{padding:3px 10px;border-radius:99px;font-size:.74rem;font-weight:700;background:color-mix(in srgb,var(--ac2) 22%,transparent);color:var(--tx)}
+.tag.v{background:color-mix(in srgb,var(--ac) 22%,transparent)}
+.go{margin-top:auto;color:var(--ac);font-weight:700;font-size:.88rem}
+.card p{margin:0;color:var(--mut);font-size:.9rem}
+/* books */
+.seg{display:flex;gap:6px;padding:5px;border-radius:99px}
+.seg button{border:0;background:none;color:var(--mut);padding:7px 14px;border-radius:99px;font:500 13px var(--bd);cursor:pointer}
+.seg button[aria-pressed=true]{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#06101a;font-weight:700}
+.book.done{border-color:var(--ok)}
+.book.done h3{opacity:.7}
+.book button{align-self:flex-start;margin-top:auto}
+.book button[aria-pressed=true]{background:var(--ok);color:#06101a;border:0;font-weight:700}
+.bonus{border-style:dashed}
+/* sim */
+.sim{padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:900px){.sim{grid-template-columns:1fr}}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.pick{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;cursor:pointer;font-size:.9rem;transition:border-color .2s,background .2s}
+.pick:has(input:checked){border-color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent)}
+.pick input{accent-color:var(--ac)}
+.pick small{display:block;color:var(--mut);font-size:.76rem}
+.msg{min-height:1.5em;font-size:.88rem;color:var(--bad)}
+.msg.ok{color:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mut);font-weight:500;font-size:.8rem}
+.tw{overflow-x:auto}
+.empty{color:var(--mut);padding:24px 0}
+.disc{font-size:.8rem;color:var(--mut);margin-top:14px}
+footer{padding:60px 0 48px;color:var(--mut);font-size:.86rem;text-align:center}
+/* motion */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+/* cursor */
+.cur,.cur2{display:none}
+@media(pointer:fine) and (min-width:900px){
+ body.cc,body.cc a,body.cc button,body.cc label{cursor:none}
+ body.cc .cur,body.cc .cur2{display:block;position:fixed;left:0;top:0;pointer-events:none;z-index:999;border-radius:50%}
+ .cur{width:7px;height:7px;background:var(--ac);margin:-3.5px 0 0 -3.5px}
+ .cur2{width:36px;height:36px;margin:-18px 0 0 -18px;border:1.5px solid var(--ac);transition:width .2s,height .2s,margin .2s,background .2s}
+ .cur2.h{width:58px;height:58px;margin:-29px 0 0 -29px;background:color-mix(in srgb,var(--ac) 14%,transparent)}
+}
+</style>
+</head>
+<body>
+<div class="cur" id="cur"></div><div class="cur2" id="cur2"></div>
+<header><div class="wrap nav">
+ <a class="logo" href="#top"><i></i>Investment Hub</a>
+ <nav class="links" aria-label="Sections">
+  <a href="#video" data-i="nVideo"></a><a href="#books" data-i="nBooks"></a><a href="#articles" data-i="nArt"></a><a href="#sim" data-i="nSim"></a>
+ </nav>
+ <div class="ctl">
+  <button class="btn" id="lang" aria-label="Language">EN</button>
+  <button class="btn" id="theme" aria-label="Theme">☾</button>
+ </div>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap grid2">
+ <div class="rv">
+  <h1><span data-i="h1a"></span><span data-i="h1b"></span></h1>
+  <p class="lead" data-i="lead"></p>
+  <p class="note" data-i="disc"></p>
+  <div class="chips">
+   <a class="btn pri" href="#video" data-i="nVideo"></a><a class="btn" href="#books" data-i="nBooks"></a><a class="btn" href="#articles" data-i="nArt"></a><a class="btn" href="#sim" data-i="nSim"></a>
+  </div>
+ </div>
+ <div class="glass calc rv" aria-live="polite">
+  <h3 data-i="cTitle"></h3><p data-i="cSub"></p>
+  <label class="row"><span data-i="cMonth"></span><b id="vm"></b></label>
+  <input type="range" id="m" min="10" max="300" step="5" value="50">
+  <label class="row"><span data-i="cYears"></span><b id="vy"></b></label>
+  <input type="range" id="y" min="5" max="50" step="1" value="30">
+  <div class="bars"><i class="bar-a" id="ba"></i><i class="bar-b" id="bb"></i></div>
+  <div class="legend"><span><s class="bar-a"></s><span data-i="cPut"></span> <b id="put"></b></span><span><s class="bar-b"></s><span data-i="cGrow"></span> <b id="grow"></b></span></div>
+  <div class="row"><span data-i="cTotal"></span></div>
+  <div class="big" id="tot"></div>
+  <p class="disc" data-i="cNote"></p>
+ </div>
+</div></section>
+
+<section id="video"><div class="wrap">
+ <div class="sh rv"><div><h2 data-i="nVideo"></h2><p data-i="vSub"></p></div></div>
+ <div class="cards" id="vids"></div>
+</div></section>
+
+<section id="books"><div class="wrap">
+ <div class="sh rv"><div><h2 data-i="bTitle"></h2><p data-i="bSub"></p></div>
+  <div class="glass seg" role="group" id="flt"><button data-f="all" aria-pressed="true" data-i="fAll"></button><button data-f="psy" aria-pressed="false" data-i="fPsy"></button><button data-f="idx" aria-pressed="false" data-i="fIdx"></button></div></div>
+ <div class="cards" id="bk"></div>
+</div></section>
+
+<section id="articles"><div class="wrap">
+ <div class="sh rv"><div><h2 data-i="aTitle"></h2><p data-i="aSub"></p></div></div>
+ <div class="cards" id="ar"></div>
+</div></section>
+
+<section id="sim"><div class="wrap">
+ <div class="sh rv"><div><h2 data-i="sTitle"></h2><p data-i="sSub"></p></div></div>
+ <div class="glass sim rv">
+  <div>
+   <b data-i="sPick"></b>
+   <div class="picks" id="picks"></div>
+   <div class="msg" id="msg" role="status"></div>
+   <div class="chips" style="margin-top:8px"><button class="btn pri" id="calc" data-i="sCalc"></button><button class="btn" id="reset" data-i="sReset"></button></div>
+   <p class="disc" data-i="sDisc"></p>
+  </div>
+  <div id="out"></div>
+ </div>
+</div></section>
+</main>
+<footer><div class="wrap" data-i="foot"></div></footer>
+
+<script>
+const T={
+ru:{nVideo:"YouTube: бесплатные курсы",nBooks:"Книги",nArt:"Статьи",nSim:"Тренажёр",
+h1a:"Инвестиции с нуля:",h1b:"база на годы вперёд",
+lead:"В 12 лет твой главный суперкозырь — время. Сложный процент превращает маленькие регулярные суммы в большие деньги, если у него есть десятки лет. Начни с учёбы, а не с погони за быстрой прибылью.",
+disc:"Брокерский счёт открывают с 18 лет или вместе с родителями. Сейчас твоя задача — учиться и тренироваться на демо-тренажёре. Здесь нет трейдинга и крипты: только долгосрочная база.",
+cTitle:"Калькулятор сложного процента",cSub:"Что будет, если откладывать каждый месяц",cMonth:"Откладывать в месяц",cYears:"Срок",cPut:"Ты вложил",cGrow:"Заработал процент",cTotal:"Итого через выбранный срок",cNote:"Условный расчёт при 7% годовых. Реальная доходность не гарантирована и меняется.",
+yr:"лет",vSub:"Начни с плейлистов: это готовые курсы по порядку.",pl:"Плейлист",vd:"Видео",open:"Открыть",
+bTitle:"Книги: следующий уровень",bSub:"Отмечай прочитанное. Прогресс сохраняется в этом браузере.",fAll:"Все",fPsy:"Психология",fIdx:"Индексы и акции",
+read:"Прочитано",plan:"В планах",bonus:"Бонус на потом",
+aTitle:"Статьи для разбора",aSub:"Читай с карандашом: выписывай непонятные слова и ищи их значение.",
+sTitle:"Виртуальный тренажёр ($1 000)",sSub:"Выбери от 5 до 10 знакомых компаний. Тренажёр поровну разделит условные $1 000.",sPick:"Выбери компании",sCalc:"Рассчитать доли",sReset:"Сбросить",
+sDisc:"Котировки учебные, цены-заглушки. Это не реальные цены и не инвестиционная рекомендация.",
+min:"Выбери минимум 5 компаний.",max:"Максимум 10 компаний.",saved:"Портфель сохранён в этом браузере.",none:"Здесь появится твой портфель.",
+co:"Компания",pr:"Цена, $",sum:"Сумма, $",sh:"Доля, шт.",tot:"Всего",foot:"Investment Hub — учебный проект. Не является инвестиционной рекомендацией."},
+en:{nVideo:"YouTube: free courses",nBooks:"Books",nArt:"Articles",nSim:"Simulator",
+h1a:"Investing from zero:",h1b:"a base for years ahead",
+lead:"At 12, your biggest advantage is time. Compound interest turns small regular amounts into big money when it has decades to work. Start by learning, not by chasing quick profit.",
+disc:"A brokerage account opens at 18, or together with parents. For now your job is to learn and practise on the demo simulator. No trading and no crypto here: only a long-term base.",
+cTitle:"Compound interest calculator",cSub:"What happens if you save every month",cMonth:"Save per month",cYears:"Time",cPut:"You put in",cGrow:"Interest earned",cTotal:"Total after the chosen time",cNote:"Illustrative maths at 7% a year. Real returns are not guaranteed and vary.",
+yr:"years",vSub:"Start with the playlists: ready-made courses in order.",pl:"Playlist",vd:"Video",open:"Open",
+bTitle:"Books: the next level",bSub:"Mark what you have read. Progress is saved in this browser.",fAll:"All",fPsy:"Psychology",fIdx:"Indexes and stocks",
+read:"Read",plan:"Planned",bonus:"Bonus for later",
+aTitle:"Articles to dissect",aSub:"Read with a pencil: note unfamiliar words and look them up.",
+sTitle:"Virtual simulator ($1,000)",sSub:"Pick 5 to 10 familiar companies. The simulator splits a notional $1,000 equally.",sPick:"Pick companies",sCalc:"Calculate shares",sReset:"Reset",
+sDisc:"Prices are for learning and are placeholders. They are not real quotes or investment advice.",
+min:"Pick at least 5 companies.",max:"Pick 10 companies at most.",saved:"Portfolio saved in this browser.",none:"Your portfolio will appear here.",
+co:"Company",pr:"Price, $",sum:"Amount, $",sh:"Shares",tot:"Total",foot:"Investment Hub is a learning project. It is not investment advice."}};
+const VID=[
+["Инвестиции с нуля: как начать инвестировать?","Investing from zero: how to start investing?","InvestFuture",1,"","http://www.youtube.com/playlist?list=PL4lkulldzqhp9J46Y3bKMK166kpsFxFRA"],
+["Бесплатный курс по инвестициям для начинающих","Free investing course for beginners","Бык с Уолл Стрит",1,"","http://www.youtube.com/playlist?list=PLX3fXqPUhcj6FXGiGSEHC40LeW03Q9D1x"],
+["Как начать инвестировать в 2026 году? ПОШАГОВАЯ инструкция для НОВИЧКОВ!","How to start investing in 2026? Step-by-step guide for beginners","InvestFuture",0,"31","http://www.youtube.com/watch?v=OPFqEO212Uk"],
+["Как НОВИЧКУ начать инвестировать, чтобы заработать, а не потерять?","How should a beginner start investing to earn, not lose?","Дмитрий Кокорев",0,"16","http://www.youtube.com/watch?v=GoCW5bpHTZ4"]];
+const BK=[
+["psy","Морган Хаузел","Psychology of Money · Morgan Housel","Психология денег","Поведение, терпение и привычки: почему важно не как умён, а как себя ведёшь.","Behaviour, patience and habits: how you act matters more than how clever you are.",0],
+["idx","Джон Богл","The Little Book of Common Sense Investing · John Bogle","Руководство разумного инвестора","Индексные фонды ETF и S&P 500: как владеть сразу всем рынком.","Index funds, ETFs and the S&P 500: how to own the whole market at once.",0],
+["idx","Питер Линч","One Up on Wall Street · Peter Lynch","Обгоняя Уолл-стрит","Как искать хорошие компании вокруг себя.","How to find good companies in the world around you.",0],
+["psy","Бертон Малкиел","The Elements of Investing · Burton Malkiel","Десять главных правил для начинающего инвестора","Риск, доходность и польза раннего старта.","Risk, return and the value of starting early.",0],
+["idx","Бенджамин Грэм","The Intelligent Investor · Benjamin Graham","Разумный инвестор","Сложнее остальных. Лучше читать после списка выше.","Harder than the rest. Better after the list above.",1]];
+const BKE=["Psychology of Money","The Little Book of Common Sense Investing","One Up on Wall Street","The Elements of Investing","The Intelligent Investor"];
+const ART=[
+["Forbes.kz","ETF — простые инвестиции для начинающих","ETFs: simple investing for beginners","https://forbes.kz/articles/etf-prostye-investitsii-dlya-nachinayushih"],
+["Т—Ж","Как я выбираю фонды в свой портфель","How I choose funds for my portfolio","https://t-j.ru/choose-etfs/"],
+["Т—Ж","Подборка книг от опытных инвесторов","Book picks from experienced investors","https://t-j.ru/ask/invest-books/"]];
+const CO=[["Apple",230],["Microsoft",420],["Nvidia",130],["Nike",85],["Coca-Cola",70],["Disney",105],["McDonald’s",300],["Alphabet",175],["Amazon",200],["Starbucks",95]];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const st={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let lang=st.get("ih_lang","ru"),theme=st.get("ih_theme","dark"),flt="all",readSet=st.get("ih_read",[]);
+const t=k=>T[lang][k];
+const ex=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function renderStatic(){
+ document.documentElement.lang=lang;
+ $$("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
+ $("#lang").textContent=lang==="ru"?"EN":"RU";
+ $("#theme").textContent=theme==="dark"?"☾":"☀";
+ document.documentElement.dataset.theme=theme;
+ const i=lang==="ru"?0:1;
+ $("#vids").innerHTML=VID.map(v=>`<a class="glass card" href="${v[5]}" target="_blank" rel="noopener noreferrer"><div class="meta"><span class="tag ${v[3]?"":"v"}">${v[3]?t("pl"):t("vd")}</span>${v[4]?`<span>${v[4]} ${lang==="ru"?"мин":"min"}</span>`:""}</div><h3>${ex(v[i])}</h3><div class="meta">${ex(v[2])}</div><span class="go">${t("open")} ↗</span></a>`).join("");
+ $("#ar").innerHTML=ART.map(a=>`<a class="glass card" href="${a[3]}" target="_blank" rel="noopener noreferrer"><div class="meta"><span class="tag">${a[0]}</span></div><h3>${ex(a[i+1])}</h3><span class="go">${t("open")} ↗</span></a>`).join("");
+ renderBooks();calc();renderOut();
+}
+function renderBooks(){
+ const i=lang==="ru"?0:1;
+ $("#bk").innerHTML=BK.map((b,n)=>{if(flt!=="all"&&b[0]!==flt)return"";const d=readSet.includes(n);
+  return `<article class="glass card book${d?" done":""}${b[6]?" bonus":""}">${b[6]?`<div class="meta"><span class="tag">${t("bonus")}</span></div>`:""}<h3>${i?BKE[n]:b[3]}</h3><div class="meta">${i?BK[n][2].split(" · ")[1]:b[1]}</div><p>${b[4+i]}</p><button class="btn" data-b="${n}" aria-pressed="${d}">${d?"✓ "+t("read"):t("plan")}</button></article>`}).join("");
+}
+$("#bk").addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(!b)return;const n=+b.dataset.b;readSet=readSet.includes(n)?readSet.filter(x=>x!==n):[...readSet,n];st.set("ih_read",readSet);renderBooks()});
+$("#flt").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;flt=b.dataset.f;$$("#flt button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderBooks()});
+$("#lang").onclick=()=>{lang=lang==="ru"?"en":"ru";st.set("ih_lang",lang);renderStatic()};
+$("#theme").onclick=()=>{theme=theme==="dark"?"light":"dark";st.set("ih_theme",theme);renderStatic()};
+/* compound calc */
+function calc(){
+ const m=+$("#m").value,y=+$("#y").value,r=.07/12;
+ const tot=m*((Math.pow(1+r,y*12)-1)/r),put=m*y*12,g=tot-put;
+ const f=n=>"$"+Math.round(n).toLocaleString(lang==="ru"?"ru-RU":"en-US");
+ $("#vm").textContent=f(m);$("#vy").textContent=y+" "+t("yr");
+ $("#put").textContent=f(put);$("#grow").textContent=f(g);$("#tot").textContent=f(tot);
+ $("#ba").style.width=(put/tot*100)+"%";$("#bb").style.width=(g/tot*100)+"%";
+}
+$("#m").oninput=calc;$("#y").oninput=calc;
+/* simulator */
+let sel=st.get("ih_sel",[]),pf=st.get("ih_pf",null);
+$("#picks").innerHTML=CO.map((c,n)=>`<label class="pick"><input type="checkbox" value="${n}"><span>${c[0]}<small>$${c[1]}</small></span></label>`).join("");
+$$("#picks input").forEach(x=>{x.checked=sel.includes(+x.value);x.onchange=()=>{sel=$$("#picks input:checked").map(i=>+i.value);st.set("ih_sel",sel);if(sel.length>10)msg("max")}});
+function msg(k,ok){const m=$("#msg");m.textContent=k?t(k):"";m.className="msg"+(ok?" ok":"");m.dataset.k=k||""}
+$("#calc").onclick=()=>{
+ if(sel.length<5)return msg("min");if(sel.length>10)return msg("max");
+ const each=1000/sel.length;pf=sel.map(n=>({n,sh:each/CO[n][1]}));st.set("ih_pf",pf);msg("saved",1);renderOut();
+};
+$("#reset").onclick=()=>{sel=[];pf=null;st.set("ih_sel",[]);st.set("ih_pf",null);$$("#picks input").forEach(x=>x.checked=false);msg("");renderOut()};
+function renderOut(){
+ const o=$("#out");if(!pf||!pf.length){o.innerHTML=`<div class="empty">${t("none")}</div>`;return}
+ const each=1000/pf.length;
+ o.innerHTML=`<div class="tw"><table><thead><tr><th>${t("co")}</th><th>${t("pr")}</th><th>${t("sum")}</th><th>${t("sh")}</th></tr></thead><tbody>${pf.map(p=>`<tr><td>${CO[p.n][0]}</td><td>${CO[p.n][1]}</td><td>${each.toFixed(2)}</td><td>${p.sh.toFixed(3)}</td></tr>`).join("")}<tr><td><b>${t("tot")}</b></td><td></td><td><b>1000.00</b></td><td></td></tr></tbody></table></div>`;
+}
+/* reveal + cursor */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+$$(".rv").forEach(e=>io.observe(e));
+if(matchMedia("(pointer:fine) and (min-width:900px)").matches){
+ document.body.classList.add("cc");const c=$("#cur"),c2=$("#cur2");let x=0,y=0,x2=0,y2=0;
+ addEventListener("mousemove",e=>{x=e.clientX;y=e.clientY;c.style.transform=`translate(${x}px,${y}px)`});
+ (function loop(){x2+=(x-x2)*.18;y2+=(y-y2)*.18;c2.style.transform=`translate(${x2}px,${y2}px)`;requestAnimationFrame(loop)})();
+ document.addEventListener("mouseover",e=>c2.classList.toggle("h",!!e.target.closest("a,button,label,input")));
+}
+renderStatic();
+</script>
+</body>
+</html>
